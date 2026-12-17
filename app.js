@@ -25,9 +25,9 @@
 
   // 3. Animated Pills Timeline Status Cycler
   const timelineStates = [
-    { label: 'SINGAPORE · BRAND & WEB', dot: 'pill-dot--sage' },
-    { label: 'DUBAI · DIGITAL FLAGSHIPS', dot: 'pill-dot--amber' },
-    { label: 'MUMBAI · DESIGN SYSTEMS', dot: 'pill-dot--sky' }
+    { label: 'BRAND IDENTITY', dot: 'pill-dot--sage' },
+    { label: 'WEB DESIGN', dot: 'pill-dot--amber' },
+    { label: 'DIGITAL FLAGSHIPS', dot: 'pill-dot--sky' }
   ];
   let tlIdx = 0;
   const tlLabel = document.getElementById('timelineLabel');
@@ -40,39 +40,7 @@
     if (tlDot) tlDot.className = `pill-dot ${state.dot}`;
   }, 2800);
 
-  // 4. Live Studio Clocks
-  const cityClocks = document.querySelectorAll('[data-city-tz]');
-  const footerClock = document.getElementById('footerClock');
-
-  function updateClocks() {
-    const now = new Date();
-    cityClocks.forEach((el) => {
-      try {
-        el.textContent = new Intl.DateTimeFormat('en-GB', {
-          timeZone: el.dataset.cityTz,
-          hour: '2-digit',
-          minute: '2-digit',
-          hour12: false
-        }).format(now);
-      } catch (_) {}
-    });
-    if (footerClock) {
-      try {
-        const sgTime = new Intl.DateTimeFormat('en-GB', {
-          timeZone: 'Asia/Singapore',
-          hour: '2-digit',
-          minute: '2-digit',
-          second: '2-digit',
-          hour12: false
-        }).format(now);
-        footerClock.textContent = `SINGAPORE — ${sgTime} SGT`;
-      } catch (_) {}
-    }
-  }
-  updateClocks();
-  setInterval(updateClocks, 1000);
-
-  // 6. Copy Virtual Phone Number
+  // 4. Copy Virtual Phone Number
   const copyBtn = document.getElementById('copyPhoneBtn');
   copyBtn?.addEventListener('click', async () => {
     const val = copyBtn.dataset.copy || '+917021909837';
